@@ -906,8 +906,8 @@
     "stock1870": 1,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795882478/fivsygkhynkjo0siuorl.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 1300,
+    "price_opt_10k": 1500
   },
   {
     "id": 72,
@@ -919,8 +919,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795882851/gd8onm1ulutqp4fgocyi.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 1300,
+    "price_opt_10k": 1500
   },
   {
     "id": 73,
@@ -958,8 +958,8 @@
     "stock1870": 1,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795883204/mvjihy9zy6zvrotvzmfg.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 1300,
+    "price_opt_10k": 1500
   },
   {
     "id": 76,
@@ -971,8 +971,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795883287/esgopqoo7zn4mr8fuwup.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 1300,
+    "price_opt_10k": 1500
   },
   {
     "id": 77,
@@ -1023,8 +1023,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795883812/gvgnqacsz1q51gvimxpu.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 1300,
+    "price_opt_10k": 1500
   },
   {
     "id": 81,
@@ -1166,8 +1166,8 @@
     "stock1870": 1,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795885395/zb6qr9zn3cxxom8c97xn.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 1600,
+    "price_opt_10k": 1220
   },
   {
     "id": 92,
@@ -1205,8 +1205,8 @@
     "stock1870": 1,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795885628/gsocn2s7dc8a419kmhle.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 1600,
+    "price_opt_10k": 1220
   },
   {
     "id": 95,
@@ -1218,8 +1218,8 @@
     "stock1870": 1,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795885674/djys8ebaywpcbzxx9icl.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 1600,
+    "price_opt_10k": 1220
   },
   {
     "id": 96,
@@ -1231,8 +1231,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795885724/zjy1rbdimkdr8phdtab0.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 1600,
+    "price_opt_10k": 1220
   },
   {
     "id": 97,
@@ -1244,8 +1244,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795885787/ekarv5pktvykt2m6onj5.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 1600,
+    "price_opt_10k": 1220
   },
   {
     "id": 98,
@@ -1725,8 +1725,8 @@
     "stock1870": 1,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795892733/npqf4njad1xy8sxr7cqr.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 1900,
+    "price_opt_10k": 1800
   },
   {
     "id": 135,
@@ -1751,8 +1751,8 @@
     "stock1870": 1,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795892835/sfjmvxrhjdzi8x630ulf.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 1900,
+    "price_opt_10k": 1800
   },
   {
     "id": 137,
@@ -1764,8 +1764,8 @@
     "stock1870": 1,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795892928/zaimwk3ul6cduasuftw3.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 1900,
+    "price_opt_10k": 1800
   },
   {
     "id": 138,
@@ -1790,8 +1790,8 @@
     "stock1870": 2,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795892994/cjwuljd2pktrwd6asrvc.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 1900,
+    "price_opt_10k": 1800
   },
   {
     "id": 140,
@@ -1868,8 +1868,8 @@
     "stock1870": 1,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795894427/tpp5qpac0z2sbnolxdav.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 2100,
+    "price_opt_10k": 2000
   },
   {
     "id": 146,
@@ -1881,8 +1881,8 @@
     "stock1870": 1,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795894467/h31gnf5dxszhxnvnf2h4.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 2100,
+    "price_opt_10k": 2000
   },
   {
     "id": 147,
@@ -1907,8 +1907,8 @@
     "stock1870": 1,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795894582/yzdwcp0etcvzx1vyvlwn.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 2100,
+    "price_opt_10k": 2000
   },
   {
     "id": 149,
@@ -2037,8 +2037,8 @@
     "stock1870": 1,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795895153/ppfnrcegnakezf0p1dlp.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 2100,
+    "price_opt_10k": 2000
   },
   {
     "id": 159,
@@ -2063,8 +2063,8 @@
     "stock1870": 1,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795895210/itt2q7etf3sfcs6jwvmo.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 2100,
+    "price_opt_10k": 2000
   },
   {
     "id": 161,
@@ -2180,8 +2180,8 @@
     "stock1870": 1,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795895871/bvsadsndlwn75qh3obk1.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 1200,
+    "price_opt_10k": 1135
   },
   {
     "id": 170,
@@ -2219,8 +2219,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795896076/uyhnzps6ux05dvgaexx8.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 1200,
+    "price_opt_10k": 1135
   },
   {
     "id": 173,
@@ -2232,8 +2232,8 @@
     "stock1870": 1,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795896151/ifyzjhvxwp2agxkn88t5.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 1700,
+    "price_opt_10k": 1640
   },
   {
     "id": 174,
@@ -2245,8 +2245,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795896345/oo2fzy6caj4obn8cdhno.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 1700,
+    "price_opt_10k": 1640
   },
   {
     "id": 175,
@@ -2258,8 +2258,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795896485/xlanmkzhxvbym0e8w2ju.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 1700,
+    "price_opt_10k": 1640
   },
   {
     "id": 176,
@@ -2388,8 +2388,8 @@
     "stock1870": 3,
     "stock3201": 3,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795897194/b1mbtxru3hltuynpj9vw.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 1900,
+    "price_opt_10k": 1800
   },
   {
     "id": 186,
@@ -2466,8 +2466,8 @@
     "stock1870": 1,
     "stock3201": 2,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795897607/xankp47xaivlv89qxj8h.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 1300,
+    "price_opt_10k": 1250
   },
   {
     "id": 192,
@@ -2479,8 +2479,8 @@
     "stock1870": 2,
     "stock3201": 2,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795897672/tsmtfn2zboziwkryvmww.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 1300,
+    "price_opt_10k": 1250
   },
   {
     "id": 193,
@@ -2570,8 +2570,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795900230/ozcqomc2go2h8a29kqoy.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 200,
@@ -2583,8 +2583,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795900301/d5unhxjvikpvfbwluhgd.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 201,
@@ -2596,8 +2596,8 @@
     "stock1870": 1,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795900374/llddpkpcfomfpoglo8ng.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 202,
@@ -2609,8 +2609,8 @@
     "stock1870": 1,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795900469/wb4avhj3qa43rcaxlh6m.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 203,
@@ -2622,8 +2622,8 @@
     "stock1870": 1,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795900523/tpenlkdqbcrl55yzwmzc.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 2250,
+    "price_opt_10k": 2150
   },
   {
     "id": 204,
@@ -2635,8 +2635,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795900532/f6z12dfhaclr8hkc2lsu.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 205,
@@ -2648,8 +2648,8 @@
     "stock1870": 1,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795900594/ygvi62jjjp44ilhtbqzd.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 2250,
+    "price_opt_10k": 2150
   },
   {
     "id": 206,
@@ -2661,8 +2661,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795900615/szuera2cuvanedkx2s2x.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 207,
@@ -2674,8 +2674,8 @@
     "stock1870": 1,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795901115/pnvrfblbwq40c0ma03km.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 2250,
+    "price_opt_10k": 2150
   },
   {
     "id": 208,
@@ -2687,8 +2687,8 @@
     "stock1870": 0,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795900714/akf4rnhvlnplol5hinqv.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 209,
@@ -2700,8 +2700,8 @@
     "stock1870": 1,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795900785/ssbc5hmciwnn3lm2hkay.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 210,
@@ -2713,8 +2713,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795900854/vxgi5cq2krkflp3d89lo.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 211,
@@ -2726,8 +2726,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795900946/tfr8jkpdc9atlrhweucw.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 212,
@@ -2739,8 +2739,8 @@
     "stock1870": 1,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795901034/yv27kw3rxk5lmlncb3hw.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 213,
@@ -2752,8 +2752,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795901102/h4z4kew4khtedfwobc8p.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 214,
@@ -2765,8 +2765,8 @@
     "stock1870": 1,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795901269/x1vcsbf7yzxme1bdwleq.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 2250,
+    "price_opt_10k": 2150
   },
   {
     "id": 215,
@@ -2778,8 +2778,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795901330/v7n6fjble3qgvdbngl2j.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 216,
@@ -2791,8 +2791,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795901451/cgwqjo1iunq4uxveho38.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 217,
@@ -2804,8 +2804,8 @@
     "stock1870": 1,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795901569/uyevrd8n1xmcmgtwnfle.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 218,
@@ -2817,8 +2817,8 @@
     "stock1870": 1,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795901657/gpygmagu5tisw3bzc73t.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 219,
@@ -2830,8 +2830,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795901738/x3j8ru0vfwfologwqpnu.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 220,
@@ -2843,8 +2843,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795901806/qif57wyzfzpxja7nuxq7.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 221,
@@ -2856,8 +2856,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795901806/qif57wyzfzpxja7nuxq7.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 222,
@@ -2869,8 +2869,8 @@
     "stock1870": 1,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795901892/gmu9i1yw5ax5ubwnysh4.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 223,
@@ -2882,8 +2882,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795901957/q2llqbv5k8njrkrzvsdi.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 224,
@@ -2895,8 +2895,8 @@
     "stock1870": 1,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795902038/lcmykb6wzbchb1nh1yup.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 225,
@@ -2908,8 +2908,8 @@
     "stock1870": 0,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795902143/gdi0kuidbqjuojyqhuda.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 226,
@@ -2921,8 +2921,8 @@
     "stock1870": 1,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795902246/wczbcuefm1qmoocdfiet.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 227,
@@ -2934,8 +2934,8 @@
     "stock1870": 1,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795902362/izcaw17zbn7ph4mvpcaw.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 228,
@@ -2947,8 +2947,8 @@
     "stock1870": 0,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795902442/hobrnyzhglx1yawyj34i.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 229,
@@ -2960,8 +2960,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795902528/q6w3u45krv19xga26r9b.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 230,
@@ -2973,8 +2973,8 @@
     "stock1870": 1,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795902594/ufeu6vhe1n7owonz6ybx.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 231,
@@ -2986,8 +2986,8 @@
     "stock1870": 1,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795902568/wh3we8b3mnayldanccjp.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 2250,
+    "price_opt_10k": 2150
   },
   {
     "id": 232,
@@ -2999,8 +2999,8 @@
     "stock1870": 1,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795902702/aaosiokfhdaafdnmvrg5.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 233,
@@ -3012,8 +3012,8 @@
     "stock1870": 1,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795902777/vefxcdcemqucuy0p5sja.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 2250,
+    "price_opt_10k": 2150
   },
   {
     "id": 234,
@@ -3025,8 +3025,8 @@
     "stock1870": 1,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795902827/wsasao144qodwqkdouf9.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 2250,
+    "price_opt_10k": 2150
   },
   {
     "id": 235,
@@ -3038,8 +3038,8 @@
     "stock1870": 1,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795902880/xqedl99ltlstuuuhqygw.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 2250,
+    "price_opt_10k": 2150
   },
   {
     "id": 236,
@@ -3051,8 +3051,8 @@
     "stock1870": 1,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795904226/ndjosjajma0loqxxckyv.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 2250,
+    "price_opt_10k": 2150
   },
   {
     "id": 237,
@@ -3064,8 +3064,8 @@
     "stock1870": 1,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795904297/orntgg34a7jdjoyoyndn.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 2250,
+    "price_opt_10k": 2150
   },
   {
     "id": 238,
@@ -3077,8 +3077,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795904313/qxijhlozhl9dm6avx4s1.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 239,
@@ -3090,8 +3090,8 @@
     "stock1870": 1,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795904347/qzyih27hrnuejzbhrnq8.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 2250,
+    "price_opt_10k": 2150
   },
   {
     "id": 240,
@@ -3103,8 +3103,8 @@
     "stock1870": 1,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795904382/cg3nnzmlz2swhccfxefh.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 241,
@@ -3116,8 +3116,8 @@
     "stock1870": 1,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795904390/lszykvqe41yjrh8us0kn.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 2250,
+    "price_opt_10k": 2150
   },
   {
     "id": 242,
@@ -3129,8 +3129,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795904427/zurlk6irvj9w4lnxrt4l.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 243,
@@ -3142,8 +3142,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795904506/zo0yapzzcetxhzdukpov.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 244,
@@ -3155,8 +3155,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795904571/yjfiax9lyc2fkghf2em5.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 245,
@@ -3168,8 +3168,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795904633/c9wbw1a39qyx734rl4vg.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 246,
@@ -3181,8 +3181,8 @@
     "stock1870": 1,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795904696/t4g0buzrns7g7v5jkka9.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 247,
@@ -3207,8 +3207,8 @@
     "stock1870": 1,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795905013/upxs7gcbeihlue7fc0bs.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 249,
@@ -3220,8 +3220,8 @@
     "stock1870": 0,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795905090/eikgryv2il55v2m6vw65.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 250,
@@ -3246,8 +3246,8 @@
     "stock1870": 1,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795905167/urejztavdyfi4dcnzkj6.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 252,
@@ -3259,8 +3259,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795905232/swnf9ielbutjucmtgadm.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 253,
@@ -3272,8 +3272,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795905299/hpuyzlhytisexg57qzl8.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 254,
@@ -3285,8 +3285,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795905356/yo6iq7uifqldi7bjm0oc.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 255,
@@ -3298,8 +3298,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795905416/cxfubmqkgs0yu8rs78ow.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 256,
@@ -3311,8 +3311,8 @@
     "stock1870": 1,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795905474/j80fs3y9paa3sh6awngb.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 257,
@@ -3350,8 +3350,8 @@
     "stock1870": 1,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795906354/c6wchkfqqr81achpas9u.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 260,
@@ -3363,8 +3363,8 @@
     "stock1870": 1,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795906386/x1610tfmtaie39nt2mhz.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 261,
@@ -3376,8 +3376,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795906408/iexq6u0uge4c93w3ntik.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 262,
@@ -3389,8 +3389,8 @@
     "stock1870": 1,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795906414/dfrcqtisa9yhli8keczy.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 263,
@@ -3402,8 +3402,8 @@
     "stock1870": 1,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795906442/awsetmhlwlmk6brn5fcr.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 264,
@@ -3415,8 +3415,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795906450/mvufppcapd9lxdfufknn.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 265,
@@ -3428,8 +3428,8 @@
     "stock1870": 1,
     "stock3201": 0,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795906470/cqwkta1nndpzq5cv8nz9.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 266,
@@ -3441,8 +3441,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795906488/syykpxzlfit8rxhkwtdp.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 267,
@@ -3454,8 +3454,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795906543/e4o51zxpou0lfpzcaq4r.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 268,
@@ -3467,8 +3467,8 @@
     "stock1870": 0,
     "stock3201": 1,
     "photo": "https://res.cloudinary.com/yovkf3nu/image/upload/v1795906577/wgneaysjzvkmv5oobp20.jpg",
-    "price_opt_5k": null,
-    "price_opt_10k": null
+    "price_opt_5k": 370,
+    "price_opt_10k": 340
   },
   {
     "id": 269,
