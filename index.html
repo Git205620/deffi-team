@@ -95,7 +95,7 @@ function confirmAge(answer) {
         <div class="modal-header"><h2 id="pd-name">Товар</h2><button class="close-btn" onclick="closeProduct()">×</button></div>
         <img id="pd-photo" class="pd-photo" src="" alt="">
         <div id="pd-desc" class="pd-desc"></div>
-        <div class="pd-stocks"><span id="warehouse-current">Склад</span>: <b id="pd-stock">0</b> шт.</div>
+        <div class="pd-stocks"><span id="warehouse-current">Склад</span>: <b id="pd-stock">0</b> шт. <span id="pd-stock-hint" class="stock-hint hidden"></span></div>
         <div class="pd-price" id="pd-price">0 ₽</div>
         <button class="order-btn" id="pd-add-btn">В корзину</button>
       </div>
@@ -106,6 +106,7 @@ function confirmAge(answer) {
         <div class="modal-header"><h2>🛒 Корзина</h2><button class="close-btn" onclick="closeCart()">×</button></div>
         <div class="cart-warehouse">Ваш склад: <strong id="warehouse-current-cart">выбранный</strong></div>
         <div id="cart-items"></div>
+        <button type="button" id="clear-cart-btn" class="clear-cart-btn hidden" onclick="clearCart()">Очистить корзину</button>
         <div class="cart-total">Итого: <span id="cart-total">0</span> ₽</div>
         <div id="min-order-note" class="min-order-note hidden"></div>
         <div class="promo-text">🎁 При покупке от 2000 рублей — подарок по условиям магазина</div>

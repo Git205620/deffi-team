@@ -36,6 +36,9 @@ function minOrderSum() {
 
 function setPriceMode(mode) {
   if (!['retail', 'opt5k', 'opt10k'].includes(mode)) return;
+  if (mode !== priceMode && Object.keys(cart).length > 0) {
+    if (!confirm('В корзине есть товары. При смене режима цены пересчитаются. Продолжить?')) return;
+  }
   priceMode = mode;
   localStorage.setItem('deffiPriceMode', mode);
   document.querySelectorAll('.price-mode-btn').forEach(b => {
@@ -50,6 +53,19 @@ function setPriceMode(mode) {
   }
   renderCatalog();
   if (!$('cart-modal').classList.contains('hidden')) renderCart();
+}
+
+function showToast(message) {
+  let toast = document.getElementById('toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'toast';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => toast.classList.remove('show'), 1800);
 }
 
 async function apiJson(url, options = {}) {
@@ -131,18 +147,30 @@ function renderCatalog() {
   if (currentSubcategory) filtered = filtered.filter(p => p.subcategory === currentSubcategory);
   if (searchQuery) {
     const q = searchQuery.toLowerCase();
-    filtered = filtered.filter(p => (p.name || '').toLowerCase().includes(q) || (p.description || '').toLowerCase().includes(q));
+    filtered = filtered.filter(p => (p.name || '').toLowerCase().includes(q) || (p.description || '').toLowerCase().includes(q) || (p.subcategory || '').toLowerCase().includes(q));
   }
   if (!filtered.length) {
     catalog.innerHTML = '<p class="empty-state">На выбранном складе пока нет таких товаров</p>';
     return;
   }
+
+  // Счётчик найденных
+  const countEl = document.createElement('div');
+  countEl.className = 'catalog-count';
+  countEl.textContent = `Найдено: ${filtered.length}`;
+  catalog.appendChild(countEl);
+
   filtered.forEach(p => {
     const card = document.createElement('article');
     card.className = 'product-card';
+    const stock = Number(p[stockField()] || 0);
+    const stockLabel = stock <= 3 ? `осталось ${stock}` : `${stock} шт.`;
+    const stockClass = stock <= 3 ? 'stock-low' : 'stock-ok';
     const photo = p.photo ? `<img class="product-photo" src="${safe(p.photo)}" alt="${safe(p.name)}" onerror="this.style.display='none'">` : '<div class="product-photo no-photo">DEFFI</div>';
     const price = getPrice(p);
-    card.innerHTML = `${photo}<div class="product-info"><div class="product-name">${safe(p.name)}</div><div class="product-desc">${safe(p.description || '')}</div><div class="product-bottom"><div class="product-price">${price} ₽</div><button class="add-btn" type="button">В корзину</button></div></div>`;
+    const inCart = cart[p.id] || 0;
+    const cartBadge = inCart > 0 ? `<span class="in-cart-badge">${inCart}</span>` : '';
+    card.innerHTML = `${photo}<div class="product-info"><div class="product-name">${safe(p.name)}</div><div class="product-desc">${safe(p.description || '')}</div><div class="product-meta"><span class="stock-badge ${stockClass}">${stockLabel}</span></div><div class="product-bottom"><div class="product-price">${price} ₽</div><button class="add-btn" type="button">В корзину${cartBadge}</button></div></div>`;
     card.addEventListener('click', () => openProduct(p.id));
     card.querySelector('.add-btn').addEventListener('click', e => { e.stopPropagation(); addToCart(p.id); });
     catalog.appendChild(card);
@@ -155,6 +183,7 @@ document.querySelectorAll('.cat-btn').forEach(btn => btn.addEventListener('click
   currentCategory = btn.dataset.cat;
   currentSubcategory = null;
   renderCatalog();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }));
 $('search-input').addEventListener('input', e => { searchQuery = e.target.value.trim(); renderCatalog(); });
 
@@ -162,10 +191,16 @@ function openProduct(id) {
   const p = products.find(x => String(x.id) === String(id));
   if (!p) return;
   currentProductId = id;
+  const stock = Number(p[stockField()] || 0);
   $('pd-name').textContent = p.name;
   $('pd-desc').textContent = p.description || '';
   $('pd-price').textContent = getPrice(p) + ' ₽';
-  $('pd-stock').textContent = Number(p[stockField()] || 0);
+  $('pd-stock').textContent = stock;
+  const stockHint = $('pd-stock-hint');
+  if (stockHint) {
+    stockHint.textContent = stock <= 3 ? 'Мало на складе' : '';
+    stockHint.classList.toggle('hidden', stock > 3);
+  }
   const photo = $('pd-photo');
   if (p.photo) { photo.src = p.photo; photo.style.display = 'block'; }
   else photo.style.display = 'none';
@@ -180,12 +215,30 @@ function addToCart(id) {
   const stock = Number(p[stockField()] || 0);
   if (stock <= 0) return alertUser('На выбранном складе товара нет');
   cart[id] = (cart[id] || 0) + 1;
-  if (cart[id] > stock) { cart[id] = stock; return alertUser('Больше нет в наличии'); }
+  if (cart[id] > stock) {
+    cart[id] = stock;
+    return alertUser('Больше нет в наличии');
+  }
   updateCartCount();
+  showToast('Добавлено в корзину');
 }
-function updateCartCount() { $('cart-count').textContent = Object.values(cart).reduce((a,b) => a+b, 0); }
+function updateCartCount() {
+  const total = Object.values(cart).reduce((a, b) => a + b, 0);
+  $('cart-count').textContent = total;
+  const btn = $('cart-btn');
+  if (btn) btn.classList.toggle('has-items', total > 0);
+}
 function openCart() { renderCart(); $('cart-modal').classList.remove('hidden'); }
 function closeCart() { $('cart-modal').classList.add('hidden'); }
+function clearCart() {
+  if (!Object.keys(cart).length) return;
+  if (!confirm('Очистить корзину?')) return;
+  cart = {};
+  updateCartCount();
+  renderCart();
+  renderCatalog();
+  showToast('Корзина очищена');
+}
 function renderCart() {
   const container = $('cart-items');
   container.innerHTML = '';
@@ -194,6 +247,9 @@ function renderCart() {
   const minSum = minOrderSum();
   const orderBtn = $('order-btn');
   const minNote = $('min-order-note');
+
+  const clearBtn = $('clear-cart-btn');
+  if (clearBtn) clearBtn.classList.toggle('hidden', !ids.length);
 
   if (!ids.length) {
     container.innerHTML = '<p class="empty-state">Корзина пуста</p>';
