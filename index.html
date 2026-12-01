@@ -62,6 +62,13 @@ function confirmAge(answer) {
 
     <div class="search-box"><input type="text" id="search-input" placeholder="🔍 Поиск товара..."></div>
 
+    <div class="price-modes" id="price-modes">
+      <button class="price-mode-btn active" data-mode="retail" type="button">Розница</button>
+      <button class="price-mode-btn" data-mode="opt5k" type="button">Опт от 5 000 ₽</button>
+      <button class="price-mode-btn" data-mode="opt10k" type="button">Опт от 10 000 ₽</button>
+    </div>
+    <div id="price-mode-note" class="price-mode-note hidden"></div>
+
     <div class="categories" id="categories">
       <button class="cat-btn active" data-cat="all">Все</button>
       <button class="cat-btn" data-cat="вейпы">Вейпы</button>
@@ -100,6 +107,7 @@ function confirmAge(answer) {
         <div class="cart-warehouse">Ваш склад: <strong id="warehouse-current-cart">выбранный</strong></div>
         <div id="cart-items"></div>
         <div class="cart-total">Итого: <span id="cart-total">0</span> ₽</div>
+        <div id="min-order-note" class="min-order-note hidden"></div>
         <div class="promo-text">🎁 При покупке от 2000 рублей — подарок по условиям магазина</div>
         <div class="delivery-section">
           <label class="radio-label"><input id="pickup-radio" type="radio" name="delivery" value="pickup" checked><span id="pickup-text">Самовывоз</span></label>
@@ -137,7 +145,11 @@ function confirmAge(answer) {
                 <option value="жижи" selected>Жижи</option><option value="комплектующие">Комплектующие</option><option value="снюсы">Снюсы</option>
               </select>
               <input type="text" id="p-subcategory" placeholder="Подкатегория / бренд">
-              <input type="number" id="p-price" placeholder="Цена ₽" min="1">
+              <input type="number" id="p-price" placeholder="Цена розница ₽" min="1">
+              <div class="stock-inputs">
+                <input type="number" id="p-price-opt5k" placeholder="Опт от 5к ₽" min="0">
+                <input type="number" id="p-price-opt10k" placeholder="Опт от 10к ₽" min="0">
+              </div>
               <div class="stock-inputs"><input type="number" id="p-stock-1870" placeholder="Остаток 18/70" min="0"><input type="number" id="p-stock-3201" placeholder="Остаток 32/01" min="0"></div>
               <div class="photo-upload">
                 <label class="photo-label">Фото товара</label>

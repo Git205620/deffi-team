@@ -105,3 +105,51 @@ body:not(.age-confirmed) #app {
   color: #d8b56b;
   border: 1px solid #c9a45b;
 }
+
+/* Price mode buttons */
+.price-modes {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.price-modes::-webkit-scrollbar { display: none; }
+.price-mode-btn {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: #191713;
+  color: #d4c7a8;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.price-mode-btn.active {
+  background: linear-gradient(135deg, #f0d48e, #b98c3b);
+  color: #17120a;
+  border-color: transparent;
+  box-shadow: 0 0 12px #d4ae5a55;
+}
+.price-mode-note {
+  margin: 4px 12px 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(229, 196, 119, 0.12);
+  border: 1px solid var(--line);
+  color: var(--gold);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.min-order-note {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(180, 60, 60, 0.18);
+  border: 1px solid rgba(220, 100, 100, 0.35);
+  color: #f0b0b0;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.35;
+}

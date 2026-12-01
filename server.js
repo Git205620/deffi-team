@@ -130,6 +130,8 @@ app.post('/api/admin/product', requireAdmin, (req, res) => {
       return res.status(400).json({ error: 'Проверьте название, категорию и цену' });
     }
     const products = loadProducts();
+    const opt5 = input.price_opt_5k;
+    const opt10 = input.price_opt_10k;
     const product = {
       id: input.id ? Number(input.id) : (products.reduce((m, p) => Math.max(m, Number(p.id) || 0), 0) + 1),
       name,
@@ -137,6 +139,8 @@ app.post('/api/admin/product', requireAdmin, (req, res) => {
       category,
       subcategory: String(input.subcategory || ''),
       price: Math.round(price),
+      price_opt_5k: (opt5 === null || opt5 === undefined || opt5 === '') ? null : numberOrZero(opt5),
+      price_opt_10k: (opt10 === null || opt10 === undefined || opt10 === '') ? null : numberOrZero(opt10),
       stock1870: numberOrZero(input.stock1870),
       stock3201: numberOrZero(input.stock3201),
       photo: String(input.photo || '')
@@ -221,6 +225,13 @@ app.post('/api/order', async (req, res) => {
     const duplicate = orders.find(o => o.requestId === requestId);
     if (duplicate) return res.json({ success: true, orderId: duplicate.id, duplicate: true });
 
+    const priceMode = ['opt5k', 'opt10k'].includes(body.priceMode) ? body.priceMode : 'retail';
+    function unitPrice(product) {
+      if (priceMode === 'opt5k' && product.price_opt_5k != null && Number(product.price_opt_5k) > 0) return Number(product.price_opt_5k);
+      if (priceMode === 'opt10k' && product.price_opt_10k != null && Number(product.price_opt_10k) > 0) return Number(product.price_opt_10k);
+      return Number(product.price) || 0;
+    }
+
     const normalized = [];
     let subtotal = 0;
     for (const raw of body.items) {
@@ -233,9 +244,16 @@ app.post('/api/order', async (req, res) => {
       if (!product) return res.status(409).json({ error: 'Один из товаров больше не доступен. Обновите каталог.' });
       const stock = numberOrZero(product[field]);
       if (stock < quantity) return res.status(409).json({ error: `Недостаточно товара «${product.name}» на выбранном складе. Остаток: ${stock}` });
-      normalized.push({ id: product.id, name: product.name, price: Number(product.price), quantity });
-      subtotal += Number(product.price) * quantity;
+      const price = unitPrice(product);
+      normalized.push({ id: product.id, name: product.name, price, quantity });
+      subtotal += price * quantity;
     }
+
+    const minSum = priceMode === 'opt5k' ? 5000 : (priceMode === 'opt10k' ? 10000 : 0);
+    if (minSum > 0 && subtotal < minSum) {
+      return res.status(400).json({ error: `Минимальная сумма заказа в этом режиме — ${minSum} ₽` });
+    }
+
     const deliveryPrice = deliveryType === 'delivery' ? 250 : 0;
     const total = subtotal + deliveryPrice;
     normalized.forEach(item => {
@@ -251,6 +269,7 @@ app.post('/api/order', async (req, res) => {
       phone: phone.slice(0, 50),
       username: String(body.username || '').replace(/^@/, '').slice(0, 64),
       userId: body.userId || null,
+      priceMode,
       status: 'Новый', stockRestored: false,
       createdAt: new Date().toISOString()
     };
