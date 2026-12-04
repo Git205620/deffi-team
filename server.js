@@ -1,160 +1,303 @@
 const express = require('express');
 const cors = require('cors');
-const bodyParser = require('body-parser');
 const fs = require('fs');
 const path = require('path');
-const crypto = require('crypto');
 const fetch = require('node-fetch');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const BOT_TOKEN = process.env.BOT_TOKEN;
-const ADMIN_CHAT_ID = process.env.ADMIN_CHAT_ID;
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
-const OWNER_TELEGRAM_ID = String(process.env.OWNER_TELEGRAM_ID || '1497750238');
+const BOT_TOKEN = process.env.BOT_TOKEN || '';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
+const ADMIN_CHAT_IDS = (process.env.ADMIN_CHAT_IDS || process.env.ADMIN_CHAT_ID || '')
+  .split(',').map(x => x.trim()).filter(Boolean);
+
 const PRODUCTS_FILE = path.join(__dirname, 'products.json');
-const ADMINS_FILE = path.join(__dirname, 'admins.json');
-
-if (!fs.existsSync(PRODUCTS_FILE)) {
-  fs.writeFileSync(PRODUCTS_FILE, JSON.stringify([
-    { id: 1, name: 'Одноразка Elf Bar 1500', description: 'Клубника · 1500 затяжек', price: 450, stock: 12, photo: '' },
-    { id: 2, name: 'Одноразка HQD Cuvie', description: 'Мята · 900 затяжек', price: 380, stock: 8, photo: '' }
-  ], null, 2));
-}
-if (!fs.existsSync(ADMINS_FILE)) fs.writeFileSync(ADMINS_FILE, '[]');
-
-app.use(cors());
-app.use(bodyParser.json({ limit: '1mb' }));
-app.use(express.static(__dirname));
+const ORDERS_FILE = path.join(__dirname, 'orders.json');
+const TX_FILE = path.join(__dirname, 'store-transaction.json');
 
 function readJson(file, fallback) {
-  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return fallback; }
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); }
+  catch (e) {
+    if (e.code === 'ENOENT') return fallback;
+    console.error('Ошибка чтения ' + path.basename(file), e);
+    throw e;
+  }
 }
-function readAdmins() {
-  const list = readJson(ADMINS_FILE, []);
-  return Array.isArray(list) ? list.map(String).filter(id => id !== OWNER_TELEGRAM_ID) : [];
+function atomicWrite(file, value) {
+  const temp = file + '.tmp';
+  fs.writeFileSync(temp, JSON.stringify(value, null, 2));
+  fs.renameSync(temp, file);
 }
-function validateTelegramInitData(initData) {
-  if (!BOT_TOKEN || !initData || typeof initData !== 'string') return null;
+function recoverTransaction() {
+  if (!fs.existsSync(TX_FILE)) return;
   try {
-    const params = new URLSearchParams(initData);
-    const receivedHash = params.get('hash');
-    const authDate = Number(params.get('auth_date'));
-    if (!receivedHash || !authDate || Math.abs(Date.now() / 1000 - authDate) > 86400) return null;
-    const entries = [...params.entries()].filter(([key]) => key !== 'hash').sort(([a], [b]) => a.localeCompare(b));
-    const dataCheckString = entries.map(([key, value]) => `${key}=${value}`).join('\n');
-    const secretKey = crypto.createHmac('sha256', 'WebAppData').update(BOT_TOKEN).digest();
-    const calculatedHash = crypto.createHmac('sha256', secretKey).update(dataCheckString).digest('hex');
-    const a = Buffer.from(calculatedHash, 'hex');
-    const b = Buffer.from(receivedHash, 'hex');
-    if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
-    const user = JSON.parse(params.get('user') || 'null');
-    if (!user || !Number.isSafeInteger(Number(user.id))) return null;
-    return { id: String(user.id), user };
-  } catch { return null; }
+    const tx = JSON.parse(fs.readFileSync(TX_FILE, 'utf8'));
+    atomicWrite(PRODUCTS_FILE, tx.products);
+    atomicWrite(ORDERS_FILE, tx.orders);
+    fs.unlinkSync(TX_FILE);
+    console.log('Восстановлена незавершённая транзакция');
+  } catch (e) {
+    console.error('Не удалось восстановить транзакцию. Файлы не изменяйте вручную.', e);
+    throw e;
+  }
 }
-function authenticateTelegram(req, res, next) {
-  const auth = validateTelegramInitData(req.get('X-Telegram-Init-Data'));
-  if (!auth) return res.status(401).json({ error: 'Откройте приложение через Telegram' });
-  req.telegramUser = auth;
-  next();
+recoverTransaction();
+if (!fs.existsSync(PRODUCTS_FILE)) atomicWrite(PRODUCTS_FILE, []);
+if (!fs.existsSync(ORDERS_FILE)) atomicWrite(ORDERS_FILE, []);
+
+function loadProducts() { return readJson(PRODUCTS_FILE, []); }
+function loadOrders() { return readJson(ORDERS_FILE, []); }
+function commitState(products, orders) {
+  atomicWrite(TX_FILE, { products, orders, createdAt: new Date().toISOString() });
+  atomicWrite(PRODUCTS_FILE, products);
+  atomicWrite(ORDERS_FILE, orders);
+  fs.unlinkSync(TX_FILE);
+}
+function adminOk(req) {
+  if (!ADMIN_PASSWORD) return false;
+  const supplied = (req.body && req.body.password) || req.headers['x-admin-password'];
+  return supplied === ADMIN_PASSWORD;
 }
 function requireAdmin(req, res, next) {
-  if (!req.telegramUser) return res.status(401).json({ error: 'Необходима авторизация Telegram' });
-  const id = req.telegramUser.id;
-  if (id !== OWNER_TELEGRAM_ID && !readAdmins().includes(id)) return res.status(403).json({ error: 'Нет доступа к админ-панели' });
-  req.adminRole = id === OWNER_TELEGRAM_ID ? 'owner' : 'admin';
-  next();
-}
-function requireOwner(req, res, next) {
-  if (req.adminRole !== 'owner') return res.status(403).json({ error: 'Только владелец может управлять администраторами' });
+  if (!adminOk(req)) return res.status(401).json({ success: false, error: 'Нет доступа. Войдите заново.' });
   next();
 }
 function escapeHtml(value) {
-  return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  }[c]));
+}
+function numberOrZero(value) {
+  const n = Number(value);
+  return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+}
+function warehouseField(warehouse) {
+  if (warehouse === '1870') return 'stock1870';
+  if (warehouse === '3201') return 'stock3201';
+  return null;
+}
+async function notifyAdmins(message) {
+  if (!BOT_TOKEN || !ADMIN_CHAT_IDS.length) {
+    console.warn('Заказ сохранён, но BOT_TOKEN/ADMIN_CHAT_IDS не настроены.');
+    return false;
+  }
+  let allOk = true;
+  for (const chatId of ADMIN_CHAT_IDS) {
+    try {
+      const r = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: chatId, text: message, parse_mode: 'HTML' })
+      });
+      const data = await r.json();
+      if (!data.ok) { allOk = false; console.error('Telegram notification error:', data); }
+    } catch (e) { allOk = false; console.error('Telegram notification error:', e); }
+  }
+  return allOk;
 }
 
+app.use(cors());
+app.use(express.json({ limit: '2mb' }));
+app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(__dirname));
+
+app.get('/', (req, res) => {
+  const pub = path.join(__dirname, 'public', 'index.html');
+  const root = path.join(__dirname, 'index.html');
+  if (fs.existsSync(pub)) return res.sendFile(pub);
+  if (fs.existsSync(root)) return res.sendFile(root);
+  res.status(404).send('index.html not found');
+});
+
 app.get('/api/products', (req, res) => {
-  const products = readJson(PRODUCTS_FILE, null);
-  if (!products) return res.status(500).json({ error: 'Ошибка чтения товаров' });
-  res.json(products);
+  try { res.json(loadProducts()); }
+  catch (e) { res.status(500).json({ error: 'Не удалось прочитать каталог' }); }
 });
 
-app.get('/api/admin/me', authenticateTelegram, (req, res) => {
-  const id = req.telegramUser.id;
-  const role = id === OWNER_TELEGRAM_ID ? 'owner' : readAdmins().includes(id) ? 'admin' : null;
-  res.json({ authorized: Boolean(role), role, userId: id });
+app.post('/api/admin/login', (req, res) => {
+  if (!ADMIN_PASSWORD) return res.status(503).json({ success: false, error: 'Задайте ADMIN_PASSWORD в Railway Variables' });
+  if (req.body.password === ADMIN_PASSWORD) return res.json({ success: true });
+  res.status(401).json({ success: false, error: 'Неверный пароль' });
 });
 
-app.get('/api/admin/admins', authenticateTelegram, requireAdmin, requireOwner, (req, res) => {
-  res.json({ ownerId: OWNER_TELEGRAM_ID, admins: readAdmins() });
-});
-app.post('/api/admin/admins', authenticateTelegram, requireAdmin, requireOwner, (req, res) => {
-  const id = String(req.body.telegramId || '').trim();
-  if (!/^\d{5,20}$/.test(id)) return res.status(400).json({ error: 'Введите корректный числовой Telegram ID' });
-  if (id === OWNER_TELEGRAM_ID) return res.status(400).json({ error: 'Владелец уже имеет полный доступ' });
-  const admins = readAdmins();
-  if (!admins.includes(id)) admins.push(id);
-  fs.writeFileSync(ADMINS_FILE, JSON.stringify(admins, null, 2));
-  res.json({ success: true, admins });
-});
-app.delete('/api/admin/admins/:telegramId', authenticateTelegram, requireAdmin, requireOwner, (req, res) => {
-  const id = String(req.params.telegramId);
-  const admins = readAdmins().filter(adminId => adminId !== id);
-  fs.writeFileSync(ADMINS_FILE, JSON.stringify(admins, null, 2));
-  res.json({ success: true, admins });
-});
-
-app.post('/api/admin/products', authenticateTelegram, requireAdmin, (req, res) => {
+app.post('/api/admin/product', requireAdmin, (req, res) => {
   try {
-    const products = req.body.products;
-    if (!Array.isArray(products) || products.length > 1000) return res.status(400).json({ error: 'Некорректный список товаров' });
-    const ids = new Set();
-    for (const p of products) {
-      if (!Number.isSafeInteger(Number(p.id)) || Number(p.id) < 1 || ids.has(Number(p.id))) return res.status(400).json({ error: 'Некорректный ID товара' });
-      ids.add(Number(p.id));
-      if (typeof p.name !== 'string' || !p.name.trim() || p.name.length > 160) return res.status(400).json({ error: 'Проверьте название товара' });
-      if (!Number.isFinite(Number(p.price)) || Number(p.price) < 0 || Number(p.price) > 10000000) return res.status(400).json({ error: 'Проверьте цену' });
-      if (!Number.isSafeInteger(Number(p.stock)) || Number(p.stock) < 0) return res.status(400).json({ error: 'Проверьте остаток' });
-      if (p.photo && (typeof p.photo !== 'string' || !/^https:\/\//i.test(p.photo))) return res.status(400).json({ error: 'Ссылка на фото должна начинаться с https://' });
+    const input = req.body.product || {};
+    const name = String(input.name || '').trim();
+    const price = Number(input.price);
+    const category = String(input.category || '').trim();
+    if (!name || !Number.isFinite(price) || price <= 0 || !category) {
+      return res.status(400).json({ error: 'Проверьте название, категорию и цену' });
     }
-    fs.writeFileSync(PRODUCTS_FILE, JSON.stringify(products, null, 2));
+    const products = loadProducts();
+    const opt5 = input.price_opt_5k;
+    const opt10 = input.price_opt_10k;
+    const product = {
+      id: input.id ? Number(input.id) : (products.reduce((m, p) => Math.max(m, Number(p.id) || 0), 0) + 1),
+      name,
+      description: String(input.description || ''),
+      category,
+      subcategory: String(input.subcategory || ''),
+      price: Math.round(price),
+      price_opt_5k: (opt5 === null || opt5 === undefined || opt5 === '') ? null : numberOrZero(opt5),
+      price_opt_10k: (opt10 === null || opt10 === undefined || opt10 === '') ? null : numberOrZero(opt10),
+      stock1870: numberOrZero(input.stock1870),
+      stock3201: numberOrZero(input.stock3201),
+      photo: String(input.photo || '')
+    };
+    const index = products.findIndex(p => String(p.id) === String(product.id));
+    if (index >= 0) products[index] = product;
+    else products.push(product);
+    commitState(products, loadOrders());
+    res.json({ success: true, product });
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ error: 'Не удалось сохранить товар' });
+  }
+});
+
+app.post('/api/admin/product/delete', requireAdmin, (req, res) => {
+  try {
+    const id = String(req.body.id);
+    const products = loadProducts().filter(p => String(p.id) !== id);
+    commitState(products, loadOrders());
     res.json({ success: true });
-  } catch (error) {
-    res.status(500).json({ error: 'Ошибка сохранения товаров' });
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ error: 'Не удалось удалить товар' });
+  }
+});
+
+app.post('/api/admin/orders', requireAdmin, (req, res) => {
+  try { res.json({ success: true, orders: loadOrders().sort((a,b) => new Date(b.createdAt)-new Date(a.createdAt)) }); }
+  catch (e) { res.status(500).json({ error: 'Не удалось загрузить заказы' }); }
+});
+
+const ORDER_STATUSES = ['Новый', 'Принят', 'Готовится', 'Готов', 'Выдан', 'Отменён'];
+app.post('/api/admin/order/status', requireAdmin, (req, res) => {
+  try {
+    const { orderId, status } = req.body;
+    if (!ORDER_STATUSES.includes(status)) return res.status(400).json({ error: 'Неизвестный статус' });
+    const products = loadProducts();
+    const orders = loadOrders();
+    const order = orders.find(o => String(o.id) === String(orderId));
+    if (!order) return res.status(404).json({ error: 'Заказ не найден' });
+
+    if (status === 'Отменён' && order.status !== 'Отменён' && !order.stockRestored) {
+      const field = warehouseField(order.warehouse);
+      if (!field) return res.status(400).json({ error: 'У заказа не указан склад' });
+      for (const item of order.items) {
+        const product = products.find(p => String(p.id) === String(item.id));
+        if (product) product[field] = numberOrZero(product[field]) + numberOrZero(item.quantity);
+      }
+      order.stockRestored = true;
+    }
+    if (order.status === 'Отменён' && status !== 'Отменён') {
+      return res.status(409).json({ error: 'Отменённый заказ нельзя вернуть в работу автоматически' });
+    }
+    order.status = status;
+    order.updatedAt = new Date().toISOString();
+    commitState(products, orders);
+    res.json({ success: true, order });
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ error: 'Не удалось обновить заказ' });
   }
 });
 
 app.post('/api/order', async (req, res) => {
-  const order = req.body;
-  if (!Array.isArray(order.items) || !order.items.length || order.items.length > 100 || !order.phone) return res.status(400).json({ error: 'Некорректный заказ' });
-  if (!['pickup-18', 'pickup-32', 'delivery'].includes(order.deliveryType)) return res.status(400).json({ error: 'Некорректный способ получения' });
-  if (order.deliveryType === 'delivery' && (typeof order.address !== 'string' || !order.address.trim())) return res.status(400).json({ error: 'Укажите адрес доставки' });
-  const products = readJson(PRODUCTS_FILE, []);
-  let subtotal = 0;
-  const safeItems = [];
-  for (const item of order.items) {
-    const product = products.find(p => Number(p.id) === Number(item.id));
-    const quantity = Number(item.quantity);
-    if (!product || !Number.isSafeInteger(quantity) || quantity < 1 || quantity > Number(product.stock)) return res.status(400).json({ error: 'Проверьте наличие товаров в заказе' });
-    subtotal += Number(product.price) * quantity;
-    safeItems.push({ name: product.name, price: Number(product.price), quantity });
-  }
-  const total = subtotal + (order.deliveryType === 'delivery' ? 250 : 0);
-  const itemsText = safeItems.map(i => `• ${escapeHtml(i.name)} × ${i.quantity} = ${i.price * i.quantity} ₽`).join('\n');
-  const deliveryText = order.deliveryType === 'pickup-18' ? '📍 Самовывоз: 18/70 Зябь' : order.deliveryType === 'pickup-32' ? '📍 Самовывоз: 32/01' : `🚚 Доставка по городу (+250 ₽)\nАдрес: ${escapeHtml(order.address)}`;
-  const message = `🛒 <b>Новый заказ DeffiTeam 2.0</b>\n\n👤 Покупатель: ${escapeHtml(order.username ? '@' + order.username : 'без username')}\n📱 Телефон: ${escapeHtml(order.phone)}\n${order.name ? `Имя: ${escapeHtml(order.name)}\n` : ''}\n${itemsText}\n\n💰 Итого: <b>${total} ₽</b>\n${deliveryText}\n\n🕐 ${new Date().toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' })}`;
-  if (!BOT_TOKEN || !ADMIN_CHAT_ID) return res.status(503).json({ error: 'Уведомления Telegram не настроены' });
   try {
-    const tgResponse = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: ADMIN_CHAT_ID, text: message, parse_mode: 'HTML' }) });
-    const tgData = await tgResponse.json();
-    if (tgData.ok) return res.json({ success: true });
-    console.error('Telegram error:', tgData);
-    res.status(500).json({ error: 'Не удалось отправить заказ в Telegram' });
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ error: 'Ошибка сервера' });
+    const body = req.body || {};
+    const field = warehouseField(String(body.warehouse || ''));
+    if (!field) return res.status(400).json({ error: 'Сначала выберите склад' });
+    if (!Array.isArray(body.items) || !body.items.length) return res.status(400).json({ error: 'Корзина пуста' });
+    const phone = String(body.phone || '').trim();
+    if (!phone) return res.status(400).json({ error: 'Укажите телефон' });
+    const deliveryType = body.deliveryType === 'delivery' ? 'delivery' : 'pickup';
+    const address = String(body.address || '').trim();
+    if (deliveryType === 'delivery' && !address) return res.status(400).json({ error: 'Укажите адрес доставки' });
+
+    const requestId = String(body.requestId || '');
+    if (!requestId || requestId.length > 100) return res.status(400).json({ error: 'Обновите страницу и повторите заказ' });
+
+    const products = loadProducts();
+    const orders = loadOrders();
+    const duplicate = orders.find(o => o.requestId === requestId);
+    if (duplicate) return res.json({ success: true, orderId: duplicate.id, duplicate: true });
+
+    const priceMode = ['opt5k', 'opt10k'].includes(body.priceMode) ? body.priceMode : 'retail';
+    function unitPrice(product) {
+      if (priceMode === 'opt5k' && product.price_opt_5k != null && Number(product.price_opt_5k) > 0) return Number(product.price_opt_5k);
+      if (priceMode === 'opt10k' && product.price_opt_10k != null && Number(product.price_opt_10k) > 0) return Number(product.price_opt_10k);
+      return Number(product.price) || 0;
+    }
+
+    const normalized = [];
+    let subtotal = 0;
+    for (const raw of body.items) {
+      const id = String(raw.id);
+      const quantity = Number(raw.quantity);
+      if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
+        return res.status(400).json({ error: 'Некорректное количество товара' });
+      }
+      const product = products.find(p => String(p.id) === id);
+      if (!product) return res.status(409).json({ error: 'Один из товаров больше не доступен. Обновите каталог.' });
+      const stock = numberOrZero(product[field]);
+      if (stock < quantity) return res.status(409).json({ error: `Недостаточно товара «${product.name}» на выбранном складе. Остаток: ${stock}` });
+      const price = unitPrice(product);
+      normalized.push({ id: product.id, name: product.name, price, quantity });
+      subtotal += price * quantity;
+    }
+
+    const minSum = priceMode === 'opt5k' ? 5000 : (priceMode === 'opt10k' ? 10000 : 0);
+    if (minSum > 0 && subtotal < minSum) {
+      return res.status(400).json({ error: `Минимальная сумма заказа в этом режиме — ${minSum} ₽` });
+    }
+
+    const deliveryPrice = deliveryType === 'delivery' ? 250 : 0;
+    const total = subtotal + deliveryPrice;
+    normalized.forEach(item => {
+      const product = products.find(p => String(p.id) === String(item.id));
+      product[field] = numberOrZero(product[field]) - item.quantity;
+    });
+
+    const id = 'D' + Date.now().toString(36).toUpperCase();
+    const order = {
+      id, requestId, warehouse: String(body.warehouse), items: normalized,
+      subtotal, deliveryPrice, total, deliveryType, address: deliveryType === 'delivery' ? address : '',
+      name: String(body.name || '').trim().slice(0, 100),
+      phone: phone.slice(0, 50),
+      username: String(body.username || '').replace(/^@/, '').slice(0, 64),
+      userId: body.userId || null,
+      priceMode,
+      status: 'Новый', stockRestored: false,
+      createdAt: new Date().toISOString()
+    };
+    orders.push(order);
+    commitState(products, orders);
+
+    const itemsText = normalized.map(i => `• ${escapeHtml(i.name)} × ${i.quantity} = ${i.price * i.quantity} ₽`).join('\n');
+    const deliveryText = deliveryType === 'delivery'
+      ? `🚚 Доставка (+${deliveryPrice} ₽)\nАдрес: ${escapeHtml(address)}`
+      : `📍 Самовывоз: ${order.warehouse === '1870' ? '18/70 Зябь' : '32/01'}`;
+    const telegramContact = order.username
+      ? `🔗 Telegram: @${escapeHtml(order.username)}`
+      : `🔗 Telegram username: не указан${order.userId ? `\n🆔 Telegram ID: ${escapeHtml(order.userId)}` : ''}`;
+    const message = `🛒 <b>Новый заказ ${escapeHtml(id)}</b>\n\n` +
+      `👤 Имя: ${escapeHtml(order.name || 'Не указано')}\n` +
+      `${telegramContact}\n` +
+      `📱 Телефон: ${escapeHtml(phone)}\n🏬 Склад: ${order.warehouse === '1870' ? '18/70' : '32/01'}\n\n` +
+      `${itemsText}\n\n💰 <b>Итого: ${total} ₽</b>\n${deliveryText}\n` +
+      `🕐 ${new Date(order.createdAt).toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' })}`;
+    const notified = await notifyAdmins(message);
+    res.json({ success: true, orderId: id, notificationWarning: !notified });
+  } catch (e) {
+    console.error('Order error:', e);
+    res.status(500).json({ error: 'Ошибка сервера при оформлении заказа' });
   }
 });
 
-app.listen(PORT, () => console.log(`DeffiTeam 2.0 запущен на порту ${PORT}; владелец Telegram ID: ${OWNER_TELEGRAM_ID}`));
+app.listen(PORT, () => {
+  console.log(`Deffi Team запущен на порту ${PORT}`);
+  if (!ADMIN_PASSWORD) console.warn('Не задан ADMIN_PASSWORD в переменных окружения');
+});
