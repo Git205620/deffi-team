@@ -13,7 +13,13 @@ let searchQuery = '';
 let currentProductId = null;
 let selectedWarehouse = localStorage.getItem('deffiWarehouse') || '';
 let ordersCache = [];
-let priceMode = localStorage.getItem('deffiPriceMode') || 'retail'; // retail | opt5k | opt10k
+let priceMode = localStorage.getItem('deffiPriceMode') || 'retail'; // retail | opt5k
+
+// Если вдруг в localStorage остался старый opt10k — сбрасываем
+if (priceMode === 'opt10k') {
+  priceMode = 'retail';
+  localStorage.setItem('deffiPriceMode', 'retail');
+}
 
 const $ = id => document.getElementById(id);
 const stockField = () => selectedWarehouse === '1870' ? 'stock1870' : 'stock3201';
@@ -24,18 +30,16 @@ const alertUser = message => tg.showAlert ? tg.showAlert(message) : alert(messag
 function getPrice(p) {
   if (!p) return 0;
   if (priceMode === 'opt5k' && p.price_opt_5k != null && Number(p.price_opt_5k) > 0) return Number(p.price_opt_5k);
-  if (priceMode === 'opt10k' && p.price_opt_10k != null && Number(p.price_opt_10k) > 0) return Number(p.price_opt_10k);
   return Number(p.price) || 0;
 }
 
 function minOrderSum() {
   if (priceMode === 'opt5k') return 5000;
-  if (priceMode === 'opt10k') return 10000;
   return 0;
 }
 
 function setPriceMode(mode) {
-  if (!['retail', 'opt5k', 'opt10k'].includes(mode)) return;
+  if (!['retail', 'opt5k'].includes(mode)) return;
   if (mode !== priceMode && Object.keys(cart).length > 0) {
     if (!confirm('В корзине есть товары. При смене режима цены пересчитаются. Продолжить?')) return;
   }
@@ -47,7 +51,6 @@ function setPriceMode(mode) {
   const note = $('price-mode-note');
   if (note) {
     if (mode === 'opt5k') note.textContent = 'Оптовый режим от 5 000 ₽ — минимальная сумма заказа 5 000 ₽';
-    else if (mode === 'opt10k') note.textContent = 'Оптовый режим от 10 000 ₽ — минимальная сумма заказа 10 000 ₽';
     else note.textContent = '';
     note.classList.toggle('hidden', mode === 'retail');
   }
@@ -154,7 +157,6 @@ function renderCatalog() {
     return;
   }
 
-  // Счётчик найденных
   const countEl = document.createElement('div');
   countEl.className = 'catalog-count';
   countEl.textContent = `Найдено: ${filtered.length}`;
@@ -317,7 +319,6 @@ async function submitOrder() {
   if (!ids.length) return alertUser('Корзина пуста');
   if (deliveryType === 'delivery' && !address) return alertUser('Укажите адрес доставки');
 
-  // Проверка минимальной суммы для опта
   let subtotal = 0;
   ids.forEach(id => {
     const p = products.find(x => String(x.id) === String(id));
@@ -408,7 +409,7 @@ function editProduct(id) {
   $('p-subcategory').value = p.subcategory || '';
   $('p-price').value = p.price || '';
   $('p-price-opt5k').value = p.price_opt_5k != null ? p.price_opt_5k : '';
-  $('p-price-opt10k').value = p.price_opt_10k != null ? p.price_opt_10k : '';
+  if ($('p-price-opt10k')) $('p-price-opt10k').value = '';
   $('p-stock-1870').value = p.stock1870 || 0;
   $('p-stock-3201').value = p.stock3201 || 0;
   $('p-photo').value = p.photo || '';
@@ -417,7 +418,7 @@ function editProduct(id) {
   $('product-form').scrollIntoView({ behavior:'smooth', block:'start' });
 }
 function clearProductForm() {
-  ['edit-id','p-name','p-desc','p-subcategory','p-price','p-price-opt5k','p-price-opt10k','p-stock-1870','p-stock-3201','p-photo','p-photo-file'].forEach(id => $(id).value = '');
+  ['edit-id','p-name','p-desc','p-subcategory','p-price','p-price-opt5k','p-price-opt10k','p-stock-1870','p-stock-3201','p-photo','p-photo-file'].forEach(id => { if ($(id)) $(id).value = ''; });
   $('p-category').value = 'жижи';
   $('photo-preview').innerHTML = '';
   $('product-form-title').textContent = 'Добавить товар';
@@ -442,7 +443,6 @@ $('p-photo-file').addEventListener('change', async e => {
 async function saveProduct() {
   if (!adminPassword) return;
   const opt5 = $('p-price-opt5k').value.trim();
-  const opt10 = $('p-price-opt10k').value.trim();
   const product = {
     id: $('edit-id').value || undefined,
     name: $('p-name').value.trim(),
@@ -451,14 +451,13 @@ async function saveProduct() {
     subcategory: $('p-subcategory').value.trim(),
     price: Number($('p-price').value),
     price_opt_5k: opt5 === '' ? null : Number(opt5),
-    price_opt_10k: opt10 === '' ? null : Number(opt10),
+    price_opt_10k: null,
     stock1870: Number($('p-stock-1870').value),
     stock3201: Number($('p-stock-3201').value),
     photo: $('p-photo').value.trim()
   };
   if (!product.name || !Number.isFinite(product.price) || product.price <= 0) return alertUser('Заполните название и корректную цену');
   if (product.price_opt_5k != null && (!Number.isFinite(product.price_opt_5k) || product.price_opt_5k < 0)) return alertUser('Некорректная оптовая цена от 5к');
-  if (product.price_opt_10k != null && (!Number.isFinite(product.price_opt_10k) || product.price_opt_10k < 0)) return alertUser('Некорректная оптовая цена от 10к');
   if (![product.stock1870, product.stock3201].every(n => Number.isInteger(n) && n >= 0)) return alertUser('Остатки должны быть целыми числами от 0');
   try {
     await postJson('/api/admin/product', { password:adminPassword, product });
@@ -497,7 +496,7 @@ function renderAdminOrders() {
     const div = document.createElement('article');
     div.className = 'order-card';
     const telegramContact = order.username ? `@${safe(order.username)}` : (order.userId ? `ID: ${safe(order.userId)}` : 'не указан');
-    const modeLabel = order.priceMode === 'opt5k' ? ' · Опт от 5к' : (order.priceMode === 'opt10k' ? ' · Опт от 10к' : '');
+    const modeLabel = order.priceMode === 'opt5k' ? ' · Опт от 5к' : '';
     div.innerHTML = `<div class="order-head"><strong>Заказ ${safe(order.id)}</strong><span>${safe(order.status)}</span></div><small>${safe(date)} · склад ${order.warehouse === '1870' ? '18/70' : '32/01'}${modeLabel}</small><p>${safe(order.name || 'Покупатель')} · ${safe(order.phone)}</p><p>Telegram: ${telegramContact}</p><ul>${items}</ul><p class="order-total">Итого: ${Number(order.total)} ₽</p><p class="order-delivery">${order.deliveryType === 'delivery' ? 'Доставка: ' + safe(order.address) : 'Самовывоз'}</p><label>Статус<select class="status-select">${['Новый','Принят','Готовится','Готов','Выдан','Отменён'].map(s => `<option ${s===order.status?'selected':''}>${s}</option>`).join('')}</select></label>`;
     div.querySelector('select').onchange = e => updateOrderStatus(order.id, e.target.value);
     container.appendChild(div);
